@@ -32,30 +32,50 @@ func Context[T Ctx](ctx context.Context) (t T) {
 
 // IsAuthorized returns if the caller is authorized
 func IsAuthorized(ctx context.Context) bool {
-	return Context[Ctx](ctx).IsAuthorized()
+	authCtx := Context[Ctx](ctx)
+	if authCtx == nil {
+		return false
+	}
+	return authCtx.IsAuthorized()
 }
 
 // OrganizationID returns the ID of the organization the authorized user belongs to.
 func OrganizationID(ctx context.Context) string {
-	return Context[Ctx](ctx).OrganizationID()
+	authCtx := Context[Ctx](ctx)
+	if authCtx == nil {
+		return ""
+	}
+	return authCtx.OrganizationID()
 }
 
 // UserID returns if the ID of the authorized user.
 // In case of an unauthorized caller, the id is empty.
 func UserID(ctx context.Context) string {
-	return Context[Ctx](ctx).UserID()
+	authCtx := Context[Ctx](ctx)
+	if authCtx == nil {
+		return ""
+	}
+	return authCtx.UserID()
 }
 
 // IsGrantedRole returns if the authorized user is granted the requested role.
 // In case of an unauthorized caller, the returned value is false.
 func IsGrantedRole(ctx context.Context, role string) bool {
-	return Context[Ctx](ctx).IsGrantedRole(role)
+	authCtx := Context[Ctx](ctx)
+	if authCtx == nil {
+		return false
+	}
+	return authCtx.IsGrantedRole(role)
 }
 
 // IsGrantedRoleInOrganization returns if the authorized user is granted the requested role in the specified organisation.
 // In case of an unauthorized caller, the returned value is false.
 func IsGrantedRoleInOrganization(ctx context.Context, role, organisationID string) bool {
-	return Context[Ctx](ctx).IsGrantedRoleInOrganization(role, organisationID)
+	authCtx := Context[Ctx](ctx)
+	if authCtx == nil {
+		return false
+	}
+	return authCtx.IsGrantedRoleInOrganization(role, organisationID)
 }
 
 // WithAuthContext allows to set the authorization context ([Ctx]), which can later be retrieved

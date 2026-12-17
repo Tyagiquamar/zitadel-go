@@ -77,7 +77,7 @@ func DefaultServiceUserAuthentication(path string, scopes ...string) TokenSource
 // for a subsequent call. If there is no authorized context, the method will simply return the passed context back.
 func AuthorizedUserCtx(ctx context.Context) context.Context {
 	authCtx := authorization.Context[authorization.Ctx](ctx)
-	if !authCtx.IsAuthorized() {
+	if authCtx == nil || !authCtx.IsAuthorized() {
 		return ctx
 	}
 	return BearerTokenCtx(ctx, strings.TrimPrefix(authCtx.GetToken(), oidc.BearerToken))
